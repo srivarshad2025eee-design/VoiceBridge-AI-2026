@@ -1,0 +1,10 @@
+
+services:
+  voicebridge:
+    build: .
+    container_name: voicebridge-ai
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./.streamlit/secrets.toml:/app/.streamlit/secrets.toml:ro
+    restart: unless-stopped
